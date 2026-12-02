@@ -1,0 +1,533 @@
+[
+  {
+    "job": "warm-cache (1)",
+    "config": "warm-cache",
+    "rep": "1",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 23.0,
+    "start_step_s": null,
+    "init_containers_s": null,
+    "setup_php_s": 3.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": null,
+    "phpunit_s": null,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": null,
+    "ready_after_start_s": {},
+    "probe": null
+  },
+  {
+    "job": "db-services-step (5)",
+    "config": "db-services-step",
+    "rep": "5",
+    "conclusion": "success",
+    "queue_s": 3.0,
+    "job_s": 38.0,
+    "start_step_s": null,
+    "init_containers_s": 13.0,
+    "setup_php_s": 4.0,
+    "composer_install_s": 8.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 3.65,
+    "health_wait_s": 0.25,
+    "service_started": {
+      "mariadb": "2026-12-02T22:52:52.225514+00:00",
+      "postgres": "2026-12-02T22:52:57.927108+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:15.518Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:15.537Z",
+        "waited_ms": 19,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 23.29,
+      "pgsql": 17.61
+    },
+    "probe": null
+  },
+  {
+    "job": "db-docker-run (4)",
+    "config": "db-docker-run",
+    "rep": "4",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 25.0,
+    "start_step_s": 0.0,
+    "init_containers_s": null,
+    "setup_php_s": 4.0,
+    "composer_install_s": 8.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:03.289Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:03.308Z",
+        "waited_ms": 19,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 18.34,
+      "pgsql": 18.36
+    },
+    "probe": null
+  },
+  {
+    "job": "baseline (4)",
+    "config": "baseline",
+    "rep": "4",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 19.0,
+    "start_step_s": null,
+    "init_containers_s": null,
+    "setup_php_s": 3.0,
+    "composer_install_s": 9.0,
+    "wait_step_s": null,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": null,
+    "ready_after_start_s": {},
+    "probe": null
+  },
+  {
+    "job": "db-docker-run (2)",
+    "config": "db-docker-run",
+    "rep": "2",
+    "conclusion": "success",
+    "queue_s": 3.0,
+    "job_s": 32.0,
+    "start_step_s": 0.0,
+    "init_containers_s": null,
+    "setup_php_s": 3.0,
+    "composer_install_s": 9.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:10.376Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:10.387Z",
+        "waited_ms": 13,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 22.48,
+      "pgsql": 22.48
+    },
+    "probe": null
+  },
+  {
+    "job": "db-docker-run (3)",
+    "config": "db-docker-run",
+    "rep": "3",
+    "conclusion": "success",
+    "queue_s": 3.0,
+    "job_s": 26.0,
+    "start_step_s": 0.0,
+    "init_containers_s": null,
+    "setup_php_s": 5.0,
+    "composer_install_s": 9.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:04.357Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:04.398Z",
+        "waited_ms": 42,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 18.75,
+      "pgsql": 18.76
+    },
+    "probe": null
+  },
+  {
+    "job": "db-services-step (1)",
+    "config": "db-services-step",
+    "rep": "1",
+    "conclusion": "success",
+    "queue_s": 3.0,
+    "job_s": 46.0,
+    "start_step_s": null,
+    "init_containers_s": 10.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": 8.0,
+    "wait_step_s": 1.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 2.75,
+    "health_wait_s": 0.2,
+    "service_started": {
+      "mariadb": "2026-12-02T22:52:52.952382+00:00",
+      "postgres": "2026-12-02T22:52:57.030431+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:23.899Z",
+        "waited_ms": 2,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:23.910Z",
+        "waited_ms": 13,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 30.95,
+      "pgsql": 26.88
+    },
+    "probe": null
+  },
+  {
+    "job": "db-services-step (3)",
+    "config": "db-services-step",
+    "rep": "3",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 29.0,
+    "start_step_s": null,
+    "init_containers_s": 7.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": 9.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 2.83,
+    "health_wait_s": 0.29,
+    "service_started": {
+      "mariadb": "2026-12-02T22:52:47.881906+00:00",
+      "postgres": "2026-12-02T22:52:51.468731+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:07.224Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:07.244Z",
+        "waited_ms": 22,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 19.34,
+      "pgsql": 15.78
+    },
+    "probe": null
+  },
+  {
+    "job": "db-services-step (2)",
+    "config": "db-services-step",
+    "rep": "2",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 35.0,
+    "start_step_s": null,
+    "init_containers_s": 12.0,
+    "setup_php_s": 2.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 1.0,
+    "probe_s": null,
+    "pull_s": 2.9,
+    "health_wait_s": 0.3,
+    "service_started": {
+      "mariadb": "2026-12-02T22:52:50.563348+00:00",
+      "postgres": "2026-12-02T22:52:56.418898+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:13.678Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:13.696Z",
+        "waited_ms": 20,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 23.11,
+      "pgsql": 17.28
+    },
+    "probe": null
+  },
+  {
+    "job": "db-docker-run (1)",
+    "config": "db-docker-run",
+    "rep": "1",
+    "conclusion": "success",
+    "queue_s": 3.0,
+    "job_s": 28.0,
+    "start_step_s": 0.0,
+    "init_containers_s": null,
+    "setup_php_s": 4.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 1.0,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:07.516Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:07.539Z",
+        "waited_ms": 24,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 21.95,
+      "pgsql": 21.97
+    },
+    "probe": null
+  },
+  {
+    "job": "db-docker-run (5)",
+    "config": "db-docker-run",
+    "rep": "5",
+    "conclusion": "success",
+    "queue_s": 3.0,
+    "job_s": 28.0,
+    "start_step_s": 0.0,
+    "init_containers_s": null,
+    "setup_php_s": 4.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": 1.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:06.903Z",
+        "waited_ms": 2,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:06.926Z",
+        "waited_ms": 25,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 21.57,
+      "pgsql": 21.59
+    },
+    "probe": null
+  },
+  {
+    "job": "baseline (2)",
+    "config": "baseline",
+    "rep": "2",
+    "conclusion": "success",
+    "queue_s": 3.0,
+    "job_s": 25.0,
+    "start_step_s": null,
+    "init_containers_s": null,
+    "setup_php_s": 3.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": null,
+    "phpunit_s": 1.0,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": null,
+    "ready_after_start_s": {},
+    "probe": null
+  },
+  {
+    "job": "baseline (5)",
+    "config": "baseline",
+    "rep": "5",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 20.0,
+    "start_step_s": null,
+    "init_containers_s": null,
+    "setup_php_s": 3.0,
+    "composer_install_s": 9.0,
+    "wait_step_s": null,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": null,
+    "ready_after_start_s": {},
+    "probe": null
+  },
+  {
+    "job": "baseline (3)",
+    "config": "baseline",
+    "rep": "3",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 24.0,
+    "start_step_s": null,
+    "init_containers_s": null,
+    "setup_php_s": 3.0,
+    "composer_install_s": 9.0,
+    "wait_step_s": null,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": null,
+    "ready_after_start_s": {},
+    "probe": null
+  },
+  {
+    "job": "db-services-step (4)",
+    "config": "db-services-step",
+    "rep": "4",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 30.0,
+    "start_step_s": null,
+    "init_containers_s": 11.0,
+    "setup_php_s": 2.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 2.34,
+    "health_wait_s": 0.23,
+    "service_started": {
+      "mariadb": "2026-12-02T22:52:49.360166+00:00",
+      "postgres": "2026-12-02T22:52:53.807564+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:09.217Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:53:09.234Z",
+        "waited_ms": 18,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 19.86,
+      "pgsql": 15.43
+    },
+    "probe": null
+  },
+  {
+    "job": "baseline (1)",
+    "config": "baseline",
+    "rep": "1",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 20.0,
+    "start_step_s": null,
+    "init_containers_s": null,
+    "setup_php_s": 3.0,
+    "composer_install_s": 9.0,
+    "wait_step_s": null,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": null,
+    "ready_after_start_s": {},
+    "probe": null
+  }
+]

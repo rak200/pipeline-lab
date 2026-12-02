@@ -20,12 +20,12 @@ From the proposal's *What it costs* and *The lab*:
 | --- | --- | --- |
 | 1 | Start-up per engine, from the image pull to a passing health check | measured: [e1](results/e1-startup.md), [e2](results/e2-readiness.md) |
 | 2 | Whether `setup-php` with `mbstring, bcmath` already has `pdo_mysql` and `pdo_pgsql` | answered, yes: [e1](results/e1-startup.md) |
-| 3 | Services inside the matrix against one database job beside it, and the effect on `gate` | the job beside it measured: [e3](results/e3-database-job.md) |
+| 3 | Services inside the matrix against one database job beside it, and the effect on `gate` | measured: [e3](results/e3-database-job.md), [e4](results/e4-docker-run.md) |
 | 4 | The canaries: a failing database case, missing services, the variant switched off | planned |
 | 5 | Data on `tmpfs` with durability off, and the smaller images | planned |
 | 6 | `mutation` with the database cases | planned |
 | 7 | Spurious failures over repeated runs | planned |
-| 8 | Alternatives: a `container:` job, `docker compose` in a step, an image with its configuration baked in, floor and current engine versions | planned |
+| 8 | Alternatives: a `container:` job, `docker compose` in a step, an image with its configuration baked in, floor and current engine versions | `docker run` in a step measured: [e4](results/e4-docker-run.md); the rest planned |
 | 9 | A public runner against a private one | needs a private run |
 
 `e1b-empty-image` answers a design question rather than a cost: whether a service whose image is
