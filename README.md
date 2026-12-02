@@ -12,14 +12,14 @@ Nothing here is a contract, and nothing depends on it.
 When the study ends, the repository is archived, not deleted, as rak200/workflow's `REPOSITORY.md` §2
 asks.
 
-## Planned measurements
+## Measurements
 
 From the proposal's *What it costs* and *The lab*:
 
 | # | Measurement | Status |
 | --- | --- | --- |
-| 1 | Start-up per engine, from the image pull to a passing health check | planned |
-| 2 | Whether `setup-php` with `mbstring, bcmath` already has `pdo_mysql` and `pdo_pgsql` | planned |
+| 1 | Start-up per engine, from the image pull to a passing health check | running: `e1-startup` |
+| 2 | Whether `setup-php` with `mbstring, bcmath` already has `pdo_mysql` and `pdo_pgsql` | running: `e1-startup` |
 | 3 | Services inside the matrix against one database job beside it, and the effect on `gate` | planned |
 | 4 | The canaries: a failing database case, missing services, the variant switched off | planned |
 | 5 | Data on `tmpfs` with durability off, and the smaller images | planned |
@@ -27,3 +27,19 @@ From the proposal's *What it costs* and *The lab*:
 | 7 | Spurious failures over repeated runs | planned |
 | 8 | Alternatives: a `container:` job, `docker compose` in a step, an image with its configuration baked in, floor and current engine versions | planned |
 | 9 | A public runner against a private one | needs a private run |
+
+`e1b-empty-image` answers a design question rather than a cost: whether a service whose image is
+an empty string is skipped, which would let one job switch its databases on with an input.
+
+## Running one
+
+Every workflow here is `workflow_dispatch` only. Run it, then read its timings back:
+
+```sh
+gh workflow run e1-startup.yml -R rak200/pipeline-lab
+python3 scripts/collect.py <run-id>
+```
+
+`collect.py` writes the raw records to `results/<run-id>.json` and prints the tables, aggregated
+per configuration as median (min–max). Its timings come from the API: each job's queue and duration,
+each step's duration, and the phases of `Initialize containers` read off the job log.

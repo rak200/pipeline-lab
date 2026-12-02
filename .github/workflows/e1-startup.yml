@@ -1,0 +1,222 @@
+name: e1-startup
+
+# Measurements 1 and 2 of rak200/workflow's RFC 0001: what each engine costs to start, from the
+# image pull to a passing health check, and which PDO drivers the pipeline's PHP carries.
+#
+# Each configuration is one job, repeated five times. The steps copy php.yml@2.20.1's matrix job
+# (same action pins, same setup-php inputs), so the timings are the ones a database job there
+# would see. scripts/collect.py reads them back from the API.
+#
+# The credentials are throwaway: every server here lives for one job.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LAB_USER: lab
+  LAB_PASSWORD: lab-only-password
+
+jobs:
+  none:
+    name: none (${{ matrix.rep }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, bcmath
+          coverage: pcov
+          tools: composer:v2
+      - name: probe
+        run: php probe/probe.php
+
+  mariadb:
+    name: mariadb (${{ matrix.rep }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [1, 2, 3, 4, 5]
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_DATABASE: lab
+          MARIADB_USER: lab
+          MARIADB_PASSWORD: lab-only-password
+          MARIADB_ROOT_PASSWORD: lab-only-root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 1s --health-timeout 3s --health-retries 120
+    env:
+      LAB_MARIADB_DSN: mysql:host=127.0.0.1;port=3306;dbname=lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, bcmath
+          coverage: pcov
+          tools: composer:v2
+      - name: probe
+        run: php probe/probe.php
+
+  postgres-alpine:
+    name: postgres-alpine (${{ matrix.rep }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [1, 2, 3, 4, 5]
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: lab
+          POSTGRES_USER: lab
+          POSTGRES_PASSWORD: lab-only-password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U lab -d lab"
+          --health-interval 1s --health-timeout 3s --health-retries 120
+    env:
+      LAB_PGSQL_DSN: pgsql:host=127.0.0.1;port=5432;dbname=lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, bcmath
+          coverage: pcov
+          tools: composer:v2
+      - name: probe
+        run: php probe/probe.php
+
+  postgres-debian:
+    name: postgres-debian (${{ matrix.rep }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [1, 2, 3, 4, 5]
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: lab
+          POSTGRES_USER: lab
+          POSTGRES_PASSWORD: lab-only-password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U lab -d lab"
+          --health-interval 1s --health-timeout 3s --health-retries 120
+    env:
+      LAB_PGSQL_DSN: pgsql:host=127.0.0.1;port=5432;dbname=lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, bcmath
+          coverage: pcov
+          tools: composer:v2
+      - name: probe
+        run: php probe/probe.php
+
+  # Both engines with a 1 s health interval: the tightest wait a pipeline could ask for.
+  both-1s:
+    name: both-1s (${{ matrix.rep }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [1, 2, 3, 4, 5]
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_DATABASE: lab
+          MARIADB_USER: lab
+          MARIADB_PASSWORD: lab-only-password
+          MARIADB_ROOT_PASSWORD: lab-only-root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 1s --health-timeout 3s --health-retries 120
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: lab
+          POSTGRES_USER: lab
+          POSTGRES_PASSWORD: lab-only-password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U lab -d lab"
+          --health-interval 1s --health-timeout 3s --health-retries 120
+    env:
+      LAB_MARIADB_DSN: mysql:host=127.0.0.1;port=3306;dbname=lab
+      LAB_PGSQL_DSN: pgsql:host=127.0.0.1;port=5432;dbname=lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, bcmath
+          coverage: pcov
+          tools: composer:v2
+      - name: probe
+        run: php probe/probe.php
+
+  # Both engines with the health checks of the compose stack sql-builder#22 was measured on:
+  # 5 s intervals and start periods, the settings a developer would copy.
+  both-5s:
+    name: both-5s (${{ matrix.rep }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [1, 2, 3, 4, 5]
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_DATABASE: lab
+          MARIADB_USER: lab
+          MARIADB_PASSWORD: lab-only-password
+          MARIADB_ROOT_PASSWORD: lab-only-root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s --health-timeout 3s --health-retries 20 --health-start-period 30s
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: lab
+          POSTGRES_USER: lab
+          POSTGRES_PASSWORD: lab-only-password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U lab -d lab"
+          --health-interval 5s --health-timeout 3s --health-retries 10 --health-start-period 10s
+    env:
+      LAB_MARIADB_DSN: mysql:host=127.0.0.1;port=3306;dbname=lab
+      LAB_PGSQL_DSN: pgsql:host=127.0.0.1;port=5432;dbname=lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, bcmath
+          coverage: pcov
+          tools: composer:v2
+      - name: probe
+        run: php probe/probe.php

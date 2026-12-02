@@ -1,0 +1,33 @@
+name: e1b-empty-image
+
+# A design question for the variant, kept apart from e1-startup so a rejection here cannot stop
+# the measurements there: does a service whose image expression evaluates to an empty string get
+# skipped? If it does, one job definition can switch its databases on with an input, and the
+# variant needs no job of its own for them.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  services:
+    name: image '${{ matrix.image }}'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['', 'postgres:17-alpine']
+    services:
+      postgres:
+        image: ${{ matrix.image }}
+        env:
+          POSTGRES_PASSWORD: lab-only-password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 1s --health-timeout 3s --health-retries 120
+    steps:
+      - name: containers running
+        run: docker ps --format '{{.Image}} {{.Status}}'
