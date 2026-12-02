@@ -1,0 +1,244 @@
+name: e4-docker-run
+
+# Open question 7 of rak200/workflow's RFC 0001: what databases add to a job that already exists.
+# e2 and e3 found that the runner pulls and starts services one by one before the first step, about
+# 12 s for two, which would land on the gate's path if the matrix job carried them.
+#
+# Here the job's first step starts both engines itself, with `docker run -d` in the background, and
+# returns at once: the pulls and the initialisation run during checkout, setup-php and
+# `composer install`. Three versions of the same job, five each, after a job that warms the cache:
+#
+#   baseline          no databases; the database cases skip
+#   db-docker-run     the engines started by the first step
+#   db-services-step  services without a health check, as e3's db-step
+#
+# The difference between db-docker-run and baseline is what the databases add to an existing job.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LAB_USER: lab
+  LAB_PASSWORD: lab-only-password
+  CONSUMER_REF: '0.14.1'
+
+jobs:
+  warm-cache:
+    name: warm-cache (1)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rak200/sql-builder
+          ref: ${{ env.CONSUMER_REF }}
+          path: sql-builder
+          submodules: recursive
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, bcmath
+          coverage: none
+          tools: composer:v2
+      - name: Composer cache directory
+        id: composer-cache
+        working-directory: sql-builder
+        run: |
+          echo "files=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+          echo "repo=$(composer config cache-repo-dir)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ steps.composer-cache.outputs.files }}
+            ${{ steps.composer-cache.outputs.repo }}
+          key: composer-ubuntu-latest-php8.4-${{ hashFiles('sql-builder/composer.json') }}
+          restore-keys: |
+            composer-ubuntu-latest-php8.4-
+      - name: composer install
+        working-directory: sql-builder
+        run: composer install --prefer-dist --no-progress
+
+  baseline:
+    name: baseline (${{ matrix.rep }})
+    needs: warm-cache
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rak200/sql-builder
+          ref: ${{ env.CONSUMER_REF }}
+          path: sql-builder
+          submodules: recursive
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, bcmath
+          coverage: none
+          tools: composer:v2
+      - name: Composer cache directory
+        id: composer-cache
+        working-directory: sql-builder
+        run: |
+          echo "files=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+          echo "repo=$(composer config cache-repo-dir)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ steps.composer-cache.outputs.files }}
+            ${{ steps.composer-cache.outputs.repo }}
+          key: composer-ubuntu-latest-php8.4-${{ hashFiles('sql-builder/composer.json') }}
+          restore-keys: |
+            composer-ubuntu-latest-php8.4-
+      - name: composer install
+        working-directory: sql-builder
+        run: composer install --prefer-dist --no-progress
+      - name: copy the database suite
+        run: cp lab-tests/LabDatabaseRoundTripTest.php sql-builder/tests/Integration/
+      - name: phpunit
+        working-directory: sql-builder
+        run: vendor/bin/phpunit --group database
+
+  db-docker-run:
+    name: db-docker-run (${{ matrix.rep }})
+    needs: warm-cache
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [1, 2, 3, 4, 5]
+    env:
+      LAB_MARIADB_DSN: mysql:host=127.0.0.1;port=3306;dbname=lab
+      LAB_PGSQL_DSN: pgsql:host=127.0.0.1;port=5432;dbname=lab
+    steps:
+      # Both CLIs run detached from the step, with their output in files: a background process that
+      # kept the step's output open would hold the step until it exited.
+      - name: start databases
+        run: |
+          now() { date -u +%Y-%m-%dT%H:%M:%S.%3NZ; }
+          m=$(now)
+          nohup docker run -d --name lab-mariadb -p 3306:3306 \
+            -e MARIADB_DATABASE=lab -e MARIADB_USER=lab \
+            -e MARIADB_PASSWORD=lab-only-password -e MARIADB_ROOT_PASSWORD=lab-only-root \
+            mariadb:11.8 > /tmp/lab-mariadb.out 2>&1 < /dev/null &
+          p=$(now)
+          nohup docker run -d --name lab-postgres -p 5432:5432 \
+            -e POSTGRES_DB=lab -e POSTGRES_USER=lab -e POSTGRES_PASSWORD=lab-only-password \
+            postgres:17-alpine > /tmp/lab-postgres.out 2>&1 < /dev/null &
+          echo "LAB_START {\"mariadb\":\"$m\",\"pgsql\":\"$p\"}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rak200/sql-builder
+          ref: ${{ env.CONSUMER_REF }}
+          path: sql-builder
+          submodules: recursive
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, bcmath
+          coverage: none
+          tools: composer:v2
+      - name: Composer cache directory
+        id: composer-cache
+        working-directory: sql-builder
+        run: |
+          echo "files=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+          echo "repo=$(composer config cache-repo-dir)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ steps.composer-cache.outputs.files }}
+            ${{ steps.composer-cache.outputs.repo }}
+          key: composer-ubuntu-latest-php8.4-${{ hashFiles('sql-builder/composer.json') }}
+          restore-keys: |
+            composer-ubuntu-latest-php8.4-
+      - name: composer install
+        working-directory: sql-builder
+        run: composer install --prefer-dist --no-progress
+      - name: copy the database suite
+        run: cp lab-tests/LabDatabaseRoundTripTest.php sql-builder/tests/Integration/
+      - name: wait for databases
+        run: php probe/wait.php
+      - name: phpunit
+        working-directory: sql-builder
+        run: vendor/bin/phpunit --group database
+      - name: container output, on failure
+        if: failure()
+        run: |
+          cat /tmp/lab-mariadb.out /tmp/lab-postgres.out || true
+          docker ps -a
+          docker logs lab-mariadb 2>&1 | tail -20 || true
+          docker logs lab-postgres 2>&1 | tail -20 || true
+
+  db-services-step:
+    name: db-services-step (${{ matrix.rep }})
+    needs: warm-cache
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [1, 2, 3, 4, 5]
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_DATABASE: lab
+          MARIADB_USER: lab
+          MARIADB_PASSWORD: lab-only-password
+          MARIADB_ROOT_PASSWORD: lab-only-root
+        ports: ['3306:3306']
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: lab
+          POSTGRES_USER: lab
+          POSTGRES_PASSWORD: lab-only-password
+        ports: ['5432:5432']
+    env:
+      LAB_MARIADB_DSN: mysql:host=127.0.0.1;port=3306;dbname=lab
+      LAB_PGSQL_DSN: pgsql:host=127.0.0.1;port=5432;dbname=lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rak200/sql-builder
+          ref: ${{ env.CONSUMER_REF }}
+          path: sql-builder
+          submodules: recursive
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, bcmath
+          coverage: none
+          tools: composer:v2
+      - name: Composer cache directory
+        id: composer-cache
+        working-directory: sql-builder
+        run: |
+          echo "files=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+          echo "repo=$(composer config cache-repo-dir)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ steps.composer-cache.outputs.files }}
+            ${{ steps.composer-cache.outputs.repo }}
+          key: composer-ubuntu-latest-php8.4-${{ hashFiles('sql-builder/composer.json') }}
+          restore-keys: |
+            composer-ubuntu-latest-php8.4-
+      - name: composer install
+        working-directory: sql-builder
+        run: composer install --prefer-dist --no-progress
+      - name: copy the database suite
+        run: cp lab-tests/LabDatabaseRoundTripTest.php sql-builder/tests/Integration/
+      - name: wait for databases
+        run: php probe/wait.php
+      - name: phpunit
+        working-directory: sql-builder
+        run: vendor/bin/phpunit --group database

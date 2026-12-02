@@ -30,6 +30,7 @@ ESCAPES = re.compile(r"\x1b\[[0-9;]*m")
 # The probes name engines after their PDO driver; the workflows name services after the engine.
 SERVICE_OF = {"mariadb": "mariadb", "pgsql": "postgres"}
 STEPS = {
+    "start_step_s": "start databases",
     "init_containers_s": "Initialize containers",
     "setup_php_s": "Run shivammathur/setup-php",
     "composer_install_s": "composer install",
@@ -107,13 +108,21 @@ def step_seconds(steps: list[dict], prefix: str) -> float | None:
     return None
 
 
-def readiness(phases: dict, wait: dict | None) -> dict:
-    """Seconds from each service's container start to the moment its engine first answered."""
+def readiness(phases: dict, wait: dict | None, start: dict | None) -> dict:
+    """Seconds from each engine's start to the moment it first answered.
+
+    The start is the `LAB_START` line when a step started the containers itself (the time includes
+    the pull), and otherwise the service's `docker start` in the log (it does not).
+    """
     out = {}
     for engine, row in (wait or {}).items():
-        started = phases["service_started"].get(SERVICE_OF.get(engine, engine))
+        if start and start.get(engine):
+            started = when(start[engine])
+        else:
+            logged = phases["service_started"].get(SERVICE_OF.get(engine, engine))
+            started = datetime.fromisoformat(logged) if logged else None
         if row.get("ready_at") and started:
-            out[engine] = seconds(datetime.fromisoformat(started), when(row["ready_at"]))
+            out[engine] = seconds(started, when(row["ready_at"]))
     return out
 
 
@@ -131,6 +140,7 @@ def collect(repo: str, run_id: str) -> list[dict]:
         steps = job.get("steps", [])
         phases = container_phases(log)
         wait = marked(log, "LAB_WAIT")
+        start = marked(log, "LAB_START")
         probe = marked(log, "LAB_RESULT")
         if probe is not None and not probe.get("engines"):
             probe["engines"] = {}
@@ -144,7 +154,7 @@ def collect(repo: str, run_id: str) -> list[dict]:
             **{key: step_seconds(steps, prefix) for key, prefix in STEPS.items()},
             **phases,
             "wait": wait,
-            "ready_after_start_s": readiness(phases, wait),
+            "ready_after_start_s": readiness(phases, wait, start),
             "probe": probe,
         })
     return records
@@ -163,7 +173,8 @@ def tables(records: list[dict]) -> str:
     for r in records:
         configs.setdefault(r["config"], []).append(r)
 
-    columns = [("queue s", "queue_s"), ("job s", "job_s"), ("init containers s", "init_containers_s"),
+    columns = [("queue s", "queue_s"), ("job s", "job_s"), ("start step s", "start_step_s"),
+               ("init containers s", "init_containers_s"),
                ("pull s", "pull_s"), ("health wait s", "health_wait_s"), ("setup-php s", "setup_php_s"),
                ("composer install s", "composer_install_s"), ("wait step s", "wait_step_s"),
                ("phpunit s", "phpunit_s")]
