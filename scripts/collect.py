@@ -3,10 +3,11 @@
 
 Usage: scripts/collect.py <run-id> [--repo owner/name]
 
-For every job of the run it records the queue (created -> started), the job's duration, each
-step's duration, the phases of `Initialize containers` read off the job log (pull, start, health
-wait), and the probe's `LAB_RESULT` line. It writes the raw records to results/<run-id>.json and
-prints one Markdown table per measurement, aggregated per configuration (median, min-max).
+For every job of the run it records the queue (created -> started), the job's duration, the
+duration of the steps that matter here, the phases of `Initialize containers` read off the job
+log (pull, health wait, each service's start), the `LAB_WAIT` line of probe/wait.php (when each
+engine answered) and the `LAB_RESULT` line of probe/probe.php. It writes the raw records to
+results/<run-id>.json and prints Markdown tables aggregated per configuration: median (min-max).
 
 Job names are expected as `<configuration> (<repetition>)`.
 """
@@ -24,6 +25,18 @@ from pathlib import Path
 
 STAMP = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.(\d+))?Z\s?(.*)$")
 NAME = re.compile(r"^(?P<config>.+?) \((?P<rep>[^)]+)\)$")
+SERVICE_GROUP = re.compile(r"^##\[group\]Starting (?P<service>\S+) service container")
+ESCAPES = re.compile(r"\x1b\[[0-9;]*m")
+# The probes name engines after their PDO driver; the workflows name services after the engine.
+SERVICE_OF = {"mariadb": "mariadb", "pgsql": "postgres"}
+STEPS = {
+    "init_containers_s": "Initialize containers",
+    "setup_php_s": "Run shivammathur/setup-php",
+    "composer_install_s": "composer install",
+    "wait_step_s": "wait for databases",
+    "phpunit_s": "phpunit",
+    "probe_s": "probe",
+}
 
 
 def gh(*args: str) -> str:
@@ -45,7 +58,7 @@ def seconds(start: datetime | None, end: datetime | None) -> float | None:
 
 def log_lines(text: str):
     """Yield (timestamp, message) for every timestamped line of a job log."""
-    for raw in text.splitlines():
+    for raw in ESCAPES.sub("", text).splitlines():
         m = STAMP.match(raw.lstrip("\ufeff"))
         if not m:
             continue
@@ -53,32 +66,37 @@ def log_lines(text: str):
         yield datetime.fromisoformat(f"{m.group(1)}.{frac}+00:00"), m.group(3)
 
 
-def container_phases(text: str) -> dict[str, float | None]:
-    """Split `Initialize containers` into pull, start and health wait, from the log's commands."""
+def container_phases(text: str) -> dict:
+    """Split `Initialize containers` into pull and health wait, and note when each service started."""
     first_pull = first_create = last_start = last_healthy = None
+    service = None
+    started: dict[str, datetime] = {}
     for ts, msg in log_lines(text):
+        group = SERVICE_GROUP.match(msg)
+        if group:
+            service = group.group("service")
         if "/docker pull " in msg and first_pull is None:
             first_pull = ts
         elif ("/docker create " in msg or "/docker run " in msg) and first_create is None:
             first_create = ts
         elif "/docker start " in msg:
             last_start = ts
-        elif "is healthy" in msg:
+            if service and service not in started:
+                started[service] = ts
+        elif "service is healthy" in msg:
             last_healthy = ts
     return {
         "pull_s": seconds(first_pull, first_create),
         "health_wait_s": seconds(last_start, last_healthy),
+        "service_started": {name: ts.isoformat() for name, ts in started.items()},
     }
 
 
-def probe_result(text: str) -> dict | None:
+def marked(text: str, marker: str) -> dict | None:
     for _, msg in log_lines(text):
-        if msg.startswith("LAB_RESULT "):
-            data = json.loads(msg[len("LAB_RESULT "):])
-            # PHP encodes an empty array as a list; a job without services probes no engine.
-            if not data.get("engines"):
-                data["engines"] = {}
-            return data
+        if msg.startswith(marker + " "):
+            data = json.loads(msg[len(marker) + 1:])
+            return data if isinstance(data, dict) else {}
     return None
 
 
@@ -87,6 +105,16 @@ def step_seconds(steps: list[dict], prefix: str) -> float | None:
         if step["name"].startswith(prefix):
             return seconds(when(step.get("started_at")), when(step.get("completed_at")))
     return None
+
+
+def readiness(phases: dict, wait: dict | None) -> dict:
+    """Seconds from each service's container start to the moment its engine first answered."""
+    out = {}
+    for engine, row in (wait or {}).items():
+        started = phases["service_started"].get(SERVICE_OF.get(engine, engine))
+        if row.get("ready_at") and started:
+            out[engine] = seconds(datetime.fromisoformat(started), when(row["ready_at"]))
+    return out
 
 
 def collect(repo: str, run_id: str) -> list[dict]:
@@ -101,30 +129,32 @@ def collect(repo: str, run_id: str) -> list[dict]:
         m = NAME.match(job["name"])
         log = gh("api", "--allow-escape-sequences", f"repos/{repo}/actions/jobs/{job['id']}/logs")
         steps = job.get("steps", [])
-        record = {
+        phases = container_phases(log)
+        wait = marked(log, "LAB_WAIT")
+        probe = marked(log, "LAB_RESULT")
+        if probe is not None and not probe.get("engines"):
+            probe["engines"] = {}
+        records.append({
             "job": job["name"],
             "config": m.group("config") if m else job["name"],
             "rep": m.group("rep") if m else None,
             "conclusion": job.get("conclusion"),
-            "runner": job.get("runner_name"),
             "queue_s": seconds(when(job.get("created_at")), when(job.get("started_at"))),
             "job_s": seconds(when(job.get("started_at")), when(job.get("completed_at"))),
-            "init_containers_s": step_seconds(steps, "Initialize containers"),
-            "setup_php_s": step_seconds(steps, "Run shivammathur/setup-php"),
-            "probe_s": step_seconds(steps, "probe"),
-            "stop_containers_s": step_seconds(steps, "Stop containers"),
-            **container_phases(log),
-            "probe": probe_result(log),
-        }
-        records.append(record)
+            **{key: step_seconds(steps, prefix) for key, prefix in STEPS.items()},
+            **phases,
+            "wait": wait,
+            "ready_after_start_s": readiness(phases, wait),
+            "probe": probe,
+        })
     return records
 
 
-def spread(values: list[float]) -> str:
+def spread(values: list) -> str:
     values = [v for v in values if v is not None]
     if not values:
         return "—"
-    med = statistics.median(values)
+    med = round(statistics.median(values), 2)
     return f"{med:g} ({min(values):g}–{max(values):g})" if len(values) > 1 else f"{med:g}"
 
 
@@ -132,33 +162,52 @@ def tables(records: list[dict]) -> str:
     configs: dict[str, list[dict]] = {}
     for r in records:
         configs.setdefault(r["config"], []).append(r)
-    out = ["| configuration | n | queue s | job s | init containers s | pull s | health wait s | setup-php s |",
-           "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+
+    columns = [("queue s", "queue_s"), ("job s", "job_s"), ("init containers s", "init_containers_s"),
+               ("pull s", "pull_s"), ("health wait s", "health_wait_s"), ("setup-php s", "setup_php_s"),
+               ("composer install s", "composer_install_s"), ("wait step s", "wait_step_s"),
+               ("phpunit s", "phpunit_s")]
+    columns = [c for c in columns if any(r.get(c[1]) is not None for r in records)]
+    out = ["| configuration | n | " + " | ".join(c[0] for c in columns) + " |",
+           "| --- | --- | " + " | ".join("---" for _ in columns) + " |"]
     for name, rs in configs.items():
         ok = [r for r in rs if r["conclusion"] == "success"]
-        out.append(
-            f"| {name} | {len(ok)}/{len(rs)} | {spread([r['queue_s'] for r in ok])} | {spread([r['job_s'] for r in ok])} "
-            f"| {spread([r['init_containers_s'] for r in ok])} | {spread([r['pull_s'] for r in ok])} "
-            f"| {spread([r['health_wait_s'] for r in ok])} | {spread([r['setup_php_s'] for r in ok])} |"
-        )
-    out += ["", "| configuration | engine | connect ms | SELECT ? µs (median) | 500 inserts, one transaction, ms | 100 inserts, autocommit, ms |",
-            "| --- | --- | --- | --- | --- | --- |"]
-    for name, rs in configs.items():
-        engines = sorted({e for r in rs if r["probe"] for e in r["probe"]["engines"]})
-        for engine in engines:
-            rows = [r["probe"]["engines"][engine] for r in rs
-                    if r["probe"] and engine in r["probe"]["engines"] and "error" not in r["probe"]["engines"][engine]]
-            out.append(
-                f"| {name} | {engine} | {spread([x['connect_ms'] for x in rows])} | {spread([x['select_us_median'] for x in rows])} "
-                f"| {spread([x['insert500_tx_ms'] for x in rows])} | {spread([x['insert100_autocommit_ms'] for x in rows])} |"
-            )
-    drivers = sorted({", ".join(r["probe"]["drivers"]) for r in records if r["probe"]})
-    php = sorted({r["probe"]["php"] for r in records if r["probe"]})
-    errors = sorted({f"{r['config']}: {e}: {row['error']}" for r in records if r["probe"]
+        cells = [spread([r.get(key) for r in ok]) for _, key in columns]
+        out.append(f"| {name} | {len(ok)}/{len(rs)} | " + " | ".join(cells) + " |")
+
+    if any(r["ready_after_start_s"] for r in records):
+        out += ["", "| configuration | engine | ready after its container started, s | waited in the step, ms |",
+                "| --- | --- | --- | --- |"]
+        for name, rs in configs.items():
+            for engine in sorted({e for r in rs for e in r["ready_after_start_s"]}):
+                ready = [r["ready_after_start_s"].get(engine) for r in rs]
+                waited = [(r["wait"] or {}).get(engine, {}).get("waited_ms") for r in rs]
+                out.append(f"| {name} | {engine} | {spread(ready)} | {spread(waited)} |")
+
+    probes = [r for r in records if r["probe"] and r["probe"]["engines"]]
+    if probes:
+        out += ["", "| configuration | engine | connect ms | SELECT ? µs (median) | 500 inserts, one transaction, ms | 100 inserts, autocommit, ms |",
+                "| --- | --- | --- | --- | --- | --- |"]
+        for name, rs in configs.items():
+            engines = sorted({e for r in rs if r["probe"] for e in r["probe"]["engines"]})
+            for engine in engines:
+                rows = [r["probe"]["engines"][engine] for r in rs
+                        if r["probe"] and engine in r["probe"]["engines"] and "error" not in r["probe"]["engines"][engine]]
+                out.append(
+                    f"| {name} | {engine} | {spread([x['connect_ms'] for x in rows])} | {spread([x['select_us_median'] for x in rows])} "
+                    f"| {spread([x['insert500_tx_ms'] for x in rows])} | {spread([x['insert100_autocommit_ms'] for x in rows])} |"
+                )
+
+    with_probe = [r for r in records if r["probe"]]
+    if with_probe:
+        drivers = sorted({", ".join(r["probe"]["drivers"]) for r in with_probe})
+        php = sorted({r["probe"]["php"] for r in with_probe})
+        out += ["", f"PHP: {', '.join(php)}. PDO drivers: {' / '.join(drivers)}."]
+    errors = sorted({f"{r['config']}: {e}: {row['error']}" for r in with_probe
                      for e, row in r["probe"]["engines"].items() if "error" in row})
-    out += ["", f"PHP: {', '.join(php) or '—'}. PDO drivers: {' / '.join(drivers) or '—'}."]
-    if errors:
-        out += ["", "Errors:", *[f"- {e}" for e in errors]]
+    failed = sorted(f"{r['job']}: {r['conclusion']}" for r in records if r["conclusion"] != "success")
+    if errors or failed:
+        out += ["", "Problems:", *[f"- {e}" for e in errors], *[f"- {f}" for f in failed]]
     return "\n".join(out)
 
 
