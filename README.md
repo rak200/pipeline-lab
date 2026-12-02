@@ -18,9 +18,9 @@ From the proposal's *What it costs* and *The lab*:
 
 | # | Measurement | Status |
 | --- | --- | --- |
-| 1 | Start-up per engine, from the image pull to a passing health check | measured: [e1](results/e1-startup.md) |
+| 1 | Start-up per engine, from the image pull to a passing health check | measured: [e1](results/e1-startup.md), [e2](results/e2-readiness.md) |
 | 2 | Whether `setup-php` with `mbstring, bcmath` already has `pdo_mysql` and `pdo_pgsql` | answered, yes: [e1](results/e1-startup.md) |
-| 3 | Services inside the matrix against one database job beside it, and the effect on `gate` | planned |
+| 3 | Services inside the matrix against one database job beside it, and the effect on `gate` | the job beside it measured: [e3](results/e3-database-job.md) |
 | 4 | The canaries: a failing database case, missing services, the variant switched off | planned |
 | 5 | Data on `tmpfs` with durability off, and the smaller images | planned |
 | 6 | `mutation` with the database cases | planned |

@@ -1,0 +1,1292 @@
+[
+  {
+    "job": "mariadb-step (3)",
+    "config": "mariadb-step",
+    "rep": "3",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 13.0,
+    "init_containers_s": 5.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 1.0,
+    "pull_s": 2.89,
+    "health_wait_s": 0.3,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:03.885092+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:08.750Z",
+        "waited_ms": 304,
+        "attempts": 4,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 4.86
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.69,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 116.7,
+          "select_us_p95": 143.1,
+          "insert500_tx_ms": 67.9,
+          "insert100_autocommit_ms": 27.4,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "mariadb-step (1)",
+    "config": "mariadb-step",
+    "rep": "1",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 18.0,
+    "init_containers_s": 6.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": null,
+    "wait_step_s": 4.0,
+    "phpunit_s": null,
+    "probe_s": 1.0,
+    "pull_s": 2.92,
+    "health_wait_s": 0.23,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:04.955775+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:12.882Z",
+        "waited_ms": 4322,
+        "attempts": 44,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 7.93
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.52,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 73.4,
+          "select_us_p95": 102.8,
+          "insert500_tx_ms": 47.3,
+          "insert100_autocommit_ms": 26.2,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "mariadb-step (4)",
+    "config": "mariadb-step",
+    "rep": "4",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 12.0,
+    "init_containers_s": 4.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": null,
+    "wait_step_s": 1.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 2.85,
+    "health_wait_s": 0.3,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:03.251118+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:08.034Z",
+        "waited_ms": 304,
+        "attempts": 4,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 4.78
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.71,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 83.2,
+          "select_us_p95": 103.4,
+          "insert500_tx_ms": 55.2,
+          "insert100_autocommit_ms": 25.1,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "mariadb-step (5)",
+    "config": "mariadb-step",
+    "rep": "5",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 16.0,
+    "init_containers_s": 4.0,
+    "setup_php_s": 4.0,
+    "composer_install_s": null,
+    "wait_step_s": 3.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 3.32,
+    "health_wait_s": 0.28,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:04.388122+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:12.004Z",
+        "waited_ms": 2619,
+        "attempts": 27,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 7.62
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.71,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 99.7,
+          "select_us_p95": 123.5,
+          "insert500_tx_ms": 54,
+          "insert100_autocommit_ms": 24,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "mariadb-health (4)",
+    "config": "mariadb-health",
+    "rep": "4",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 24.0,
+    "init_containers_s": 13.0,
+    "setup_php_s": 4.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 1.0,
+    "pull_s": 3.63,
+    "health_wait_s": 6.18,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:07.620466+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:18.538Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 10.92
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.57,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 68.8,
+          "select_us_p95": 84.3,
+          "insert500_tx_ms": 48.9,
+          "insert100_autocommit_ms": 304.5,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "mariadb-step (2)",
+    "config": "mariadb-step",
+    "rep": "2",
+    "conclusion": "success",
+    "queue_s": 1.0,
+    "job_s": 15.0,
+    "init_containers_s": 6.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 2.35,
+    "health_wait_s": 0.36,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:05.069537+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:09.420Z",
+        "waited_ms": 308,
+        "attempts": 4,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 4.35
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.63,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 58.9,
+          "select_us_p95": 68.6,
+          "insert500_tx_ms": 30.3,
+          "insert100_autocommit_ms": 22.3,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "mariadb-health (2)",
+    "config": "mariadb-health",
+    "rep": "2",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 17.0,
+    "init_containers_s": 10.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 2.81,
+    "health_wait_s": 6.26,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:03.221402+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:13.238Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 10.02
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.63,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 119.8,
+          "select_us_p95": 142.3,
+          "insert500_tx_ms": 77,
+          "insert100_autocommit_ms": 32.5,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "both-health (5)",
+    "config": "both-health",
+    "rep": "5",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 24.0,
+    "init_containers_s": 13.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": null,
+    "wait_step_s": 1.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 3.29,
+    "health_wait_s": 2.25,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:05.988272+00:00",
+      "postgres": "2026-12-02T22:40:11.680352+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:17.998Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:18.011Z",
+        "waited_ms": 15,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 12.01,
+      "pgsql": 6.33
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.97,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 69.8,
+          "select_us_p95": 92.9,
+          "insert500_tx_ms": 40.7,
+          "insert100_autocommit_ms": 24.6,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 6.44,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 86.1,
+          "select_us_p95": 110.6,
+          "insert500_tx_ms": 44.9,
+          "insert100_autocommit_ms": 21.3,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "both-step (5)",
+    "config": "both-step",
+    "rep": "5",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 20.0,
+    "init_containers_s": 9.0,
+    "setup_php_s": 4.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 1.0,
+    "pull_s": 3.64,
+    "health_wait_s": 0.27,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:05.183578+00:00",
+      "postgres": "2026-12-02T22:40:09.478673+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:14.514Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:14.531Z",
+        "waited_ms": 19,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 9.33,
+      "pgsql": 5.05
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.69,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 135.7,
+          "select_us_p95": 159.9,
+          "insert500_tx_ms": 93,
+          "insert100_autocommit_ms": 72.3,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 6.93,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 124.3,
+          "select_us_p95": 184.5,
+          "insert500_tx_ms": 69.8,
+          "insert100_autocommit_ms": 26,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "both-health (3)",
+    "config": "both-health",
+    "rep": "3",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 17.0,
+    "init_containers_s": 10.0,
+    "setup_php_s": 2.0,
+    "composer_install_s": null,
+    "wait_step_s": 1.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 2.81,
+    "health_wait_s": 2.31,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:03.240051+00:00",
+      "postgres": "2026-12-02T22:40:06.976131+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:12.966Z",
+        "waited_ms": 2,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:12.980Z",
+        "waited_ms": 15,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 9.73,
+      "pgsql": 6.0
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.66,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 117.8,
+          "select_us_p95": 151.3,
+          "insert500_tx_ms": 85.4,
+          "insert100_autocommit_ms": 34.7,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 7.13,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 126.5,
+          "select_us_p95": 164.8,
+          "insert500_tx_ms": 75.6,
+          "insert100_autocommit_ms": 36.1,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "both-health (4)",
+    "config": "both-health",
+    "rep": "4",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 24.0,
+    "init_containers_s": 14.0,
+    "setup_php_s": 2.0,
+    "composer_install_s": null,
+    "wait_step_s": 1.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 3.6,
+    "health_wait_s": 2.27,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:06.693342+00:00",
+      "postgres": "2026-12-02T22:40:12.244186+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:17.939Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:17.950Z",
+        "waited_ms": 13,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 11.25,
+      "pgsql": 5.71
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.65,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 53.3,
+          "select_us_p95": 68.3,
+          "insert500_tx_ms": 32.7,
+          "insert100_autocommit_ms": 17.7,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 5.23,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 59,
+          "select_us_p95": 68.5,
+          "insert500_tx_ms": 33.7,
+          "insert100_autocommit_ms": 16.8,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "mariadb-health (3)",
+    "config": "mariadb-health",
+    "rep": "3",
+    "conclusion": "success",
+    "queue_s": 3.0,
+    "job_s": 28.0,
+    "init_containers_s": 13.0,
+    "setup_php_s": 4.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 2.72,
+    "health_wait_s": 6.94,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:08.238492+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:23.504Z",
+        "waited_ms": 2,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 15.27
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.61,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 22.9,
+          "select_us_p95": 79.6,
+          "insert500_tx_ms": 26.8,
+          "insert100_autocommit_ms": 9.3,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "mariadb-health (5)",
+    "config": "mariadb-health",
+    "rep": "5",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 22.0,
+    "init_containers_s": 13.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 2.9,
+    "health_wait_s": 6.6,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:06.639770+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:17.085Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 10.45
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.59,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 55.9,
+          "select_us_p95": 68.9,
+          "insert500_tx_ms": 31.6,
+          "insert100_autocommit_ms": 18.1,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "both-health (1)",
+    "config": "both-health",
+    "rep": "1",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 25.0,
+    "init_containers_s": 15.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 3.12,
+    "health_wait_s": 5.9,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:05.316142+00:00",
+      "postgres": "2026-12-02T22:40:09.243695+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:19.343Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:19.352Z",
+        "waited_ms": 10,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 14.03,
+      "pgsql": 10.11
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.59,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 91,
+          "select_us_p95": 106.8,
+          "insert500_tx_ms": 65.3,
+          "insert100_autocommit_ms": 25.7,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 7.45,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 81.4,
+          "select_us_p95": 106.7,
+          "insert500_tx_ms": 50.7,
+          "insert100_autocommit_ms": 22,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "both-step (2)",
+    "config": "both-step",
+    "rep": "2",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 21.0,
+    "init_containers_s": 12.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 1.0,
+    "pull_s": 3.69,
+    "health_wait_s": 0.23,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:05.724901+00:00",
+      "postgres": "2026-12-02T22:40:10.987921+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:15.746Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:15.769Z",
+        "waited_ms": 25,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 10.02,
+      "pgsql": 4.78
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.65,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 65.7,
+          "select_us_p95": 81.8,
+          "insert500_tx_ms": 35.7,
+          "insert100_autocommit_ms": 28.7,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 5.86,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 66.3,
+          "select_us_p95": 77.8,
+          "insert500_tx_ms": 33.6,
+          "insert100_autocommit_ms": 52.6,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "both-step (1)",
+    "config": "both-step",
+    "rep": "1",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 24.0,
+    "init_containers_s": 12.0,
+    "setup_php_s": 4.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 1.0,
+    "pull_s": 3.85,
+    "health_wait_s": 0.22,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:06.791948+00:00",
+      "postgres": "2026-12-02T22:40:12.623491+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:17.689Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:17.708Z",
+        "waited_ms": 20,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 10.9,
+      "pgsql": 5.08
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.62,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 70.7,
+          "select_us_p95": 97.1,
+          "insert500_tx_ms": 101.8,
+          "insert100_autocommit_ms": 25,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 5.98,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 67.7,
+          "select_us_p95": 81.9,
+          "insert500_tx_ms": 40.3,
+          "insert100_autocommit_ms": 19.1,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "mariadb-health (1)",
+    "config": "mariadb-health",
+    "rep": "1",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 28.0,
+    "init_containers_s": 11.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": null,
+    "wait_step_s": 1.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 2.74,
+    "health_wait_s": 6.9,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:06.595461+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:21.899Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 15.3
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.71,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 74.3,
+          "select_us_p95": 88.5,
+          "insert500_tx_ms": 30.3,
+          "insert100_autocommit_ms": 14.7,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "both-health (2)",
+    "config": "both-health",
+    "rep": "2",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 23.0,
+    "init_containers_s": 12.0,
+    "setup_php_s": 4.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 3.55,
+    "health_wait_s": 2.29,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:06.005228+00:00",
+      "postgres": "2026-12-02T22:40:10.680372+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:17.059Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:17.075Z",
+        "waited_ms": 18,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 11.05,
+      "pgsql": 6.39
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.67,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 114,
+          "select_us_p95": 146.7,
+          "insert500_tx_ms": 69.5,
+          "insert100_autocommit_ms": 28.1,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 6.94,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 129.8,
+          "select_us_p95": 161.5,
+          "insert500_tx_ms": 67.6,
+          "insert100_autocommit_ms": 28.9,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "both-step (4)",
+    "config": "both-step",
+    "rep": "4",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 23.0,
+    "init_containers_s": 14.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 3.43,
+    "health_wait_s": 0.29,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:07.144925+00:00",
+      "postgres": "2026-12-02T22:40:12.943050+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:17.189Z",
+        "waited_ms": 2,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:17.213Z",
+        "waited_ms": 25,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 10.04,
+      "pgsql": 4.27
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.74,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 93,
+          "select_us_p95": 163.7,
+          "insert500_tx_ms": 53.1,
+          "insert100_autocommit_ms": 30.7,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 6.42,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 102.9,
+          "select_us_p95": 128.9,
+          "insert500_tx_ms": 45,
+          "insert100_autocommit_ms": 24.5,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  },
+  {
+    "job": "both-step (3)",
+    "config": "both-step",
+    "rep": "3",
+    "conclusion": "success",
+    "queue_s": 3.0,
+    "job_s": 20.0,
+    "init_containers_s": 7.0,
+    "setup_php_s": 4.0,
+    "composer_install_s": null,
+    "wait_step_s": 0.0,
+    "phpunit_s": null,
+    "probe_s": 0.0,
+    "pull_s": 2.71,
+    "health_wait_s": 0.15,
+    "service_started": {
+      "mariadb": "2026-12-02T22:40:06.056820+00:00",
+      "postgres": "2026-12-02T22:40:09.592696+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:14.397Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:40:14.408Z",
+        "waited_ms": 12,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 8.34,
+      "pgsql": 4.82
+    },
+    "probe": {
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.53,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 75.3,
+          "select_us_p95": 87.5,
+          "insert500_tx_ms": 40.2,
+          "insert100_autocommit_ms": 14.4,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 5.02,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 71.8,
+          "select_us_p95": 85.5,
+          "insert500_tx_ms": 16,
+          "insert100_autocommit_ms": 8.4,
+          "rows": 600
+        }
+      },
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ]
+    }
+  }
+]

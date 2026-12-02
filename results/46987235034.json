@@ -1,0 +1,432 @@
+[
+  {
+    "job": "warm-cache (1)",
+    "config": "warm-cache",
+    "rep": "1",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 78.0,
+    "init_containers_s": null,
+    "setup_php_s": 2.0,
+    "composer_install_s": 66.0,
+    "wait_step_s": null,
+    "phpunit_s": null,
+    "probe_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "service_started": {},
+    "wait": null,
+    "ready_after_start_s": {},
+    "probe": null
+  },
+  {
+    "job": "db-health (1)",
+    "config": "db-health",
+    "rep": "1",
+    "conclusion": "success",
+    "queue_s": 1.0,
+    "job_s": 35.0,
+    "init_containers_s": 12.0,
+    "setup_php_s": 2.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 2.77,
+    "health_wait_s": 2.25,
+    "service_started": {
+      "mariadb": "2026-12-02T22:41:27.573467+00:00",
+      "postgres": "2026-12-02T22:41:32.553703+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:51.143Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:51.149Z",
+        "waited_ms": 7,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 23.57,
+      "pgsql": 18.6
+    },
+    "probe": null
+  },
+  {
+    "job": "db-step (5)",
+    "config": "db-step",
+    "rep": "5",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 37.0,
+    "init_containers_s": 12.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": 11.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 1.0,
+    "probe_s": null,
+    "pull_s": 3.16,
+    "health_wait_s": 0.19,
+    "service_started": {
+      "mariadb": "2026-12-02T22:41:29.266442+00:00",
+      "postgres": "2026-12-02T22:41:34.277890+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:53.596Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:53.641Z",
+        "waited_ms": 47,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 24.33,
+      "pgsql": 19.36
+    },
+    "probe": null
+  },
+  {
+    "job": "db-step (4)",
+    "config": "db-step",
+    "rep": "4",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 39.0,
+    "init_containers_s": 14.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 3.75,
+    "health_wait_s": 0.27,
+    "service_started": {
+      "mariadb": "2026-12-02T22:41:31.311098+00:00",
+      "postgres": "2026-12-02T22:41:36.751378+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:55.323Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:55.345Z",
+        "waited_ms": 24,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 24.01,
+      "pgsql": 18.59
+    },
+    "probe": null
+  },
+  {
+    "job": "db-health (3)",
+    "config": "db-health",
+    "rep": "3",
+    "conclusion": "success",
+    "queue_s": 1.0,
+    "job_s": 44.0,
+    "init_containers_s": 23.0,
+    "setup_php_s": 2.0,
+    "composer_install_s": 8.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 1.0,
+    "probe_s": null,
+    "pull_s": 2.84,
+    "health_wait_s": 15.0,
+    "service_started": {
+      "mariadb": "2026-12-02T22:41:26.917177+00:00",
+      "postgres": "2026-12-02T22:41:30.412815+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:42:00.773Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:42:00.782Z",
+        "waited_ms": 10,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 33.86,
+      "pgsql": 30.37
+    },
+    "probe": null
+  },
+  {
+    "job": "db-step (1)",
+    "config": "db-step",
+    "rep": "1",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 31.0,
+    "init_containers_s": 8.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": 9.0,
+    "wait_step_s": 1.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 3.04,
+    "health_wait_s": 0.25,
+    "service_started": {
+      "mariadb": "2026-12-02T22:41:26.887964+00:00",
+      "postgres": "2026-12-02T22:41:30.577715+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:49.024Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:49.042Z",
+        "waited_ms": 19,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 22.14,
+      "pgsql": 18.46
+    },
+    "probe": null
+  },
+  {
+    "job": "db-step (2)",
+    "config": "db-step",
+    "rep": "2",
+    "conclusion": "success",
+    "queue_s": 1.0,
+    "job_s": 39.0,
+    "init_containers_s": 13.0,
+    "setup_php_s": 4.0,
+    "composer_install_s": 9.0,
+    "wait_step_s": 1.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 3.1,
+    "health_wait_s": 0.24,
+    "service_started": {
+      "mariadb": "2026-12-02T22:41:29.608515+00:00",
+      "postgres": "2026-12-02T22:41:34.975128+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:54.915Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:54.929Z",
+        "waited_ms": 15,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 25.31,
+      "pgsql": 19.95
+    },
+    "probe": null
+  },
+  {
+    "job": "db-step (3)",
+    "config": "db-step",
+    "rep": "3",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 31.0,
+    "init_containers_s": 9.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": 1.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 3.07,
+    "health_wait_s": 0.29,
+    "service_started": {
+      "mariadb": "2026-12-02T22:41:27.074594+00:00",
+      "postgres": "2026-12-02T22:41:30.758145+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:48.981Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:49.008Z",
+        "waited_ms": 28,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 21.91,
+      "pgsql": 18.25
+    },
+    "probe": null
+  },
+  {
+    "job": "db-health (2)",
+    "config": "db-health",
+    "rep": "2",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 38.0,
+    "init_containers_s": 14.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 3.23,
+    "health_wait_s": 6.17,
+    "service_started": {
+      "mariadb": "2026-12-02T22:41:27.382818+00:00",
+      "postgres": "2026-12-02T22:41:31.574790+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:56.083Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:56.099Z",
+        "waited_ms": 17,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 28.7,
+      "pgsql": 24.52
+    },
+    "probe": null
+  },
+  {
+    "job": "db-health (5)",
+    "config": "db-health",
+    "rep": "5",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 37.0,
+    "init_containers_s": 14.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 3.22,
+    "health_wait_s": 2.26,
+    "service_started": {
+      "mariadb": "2026-12-02T22:41:29.757040+00:00",
+      "postgres": "2026-12-02T22:41:35.020016+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:54.169Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:54.176Z",
+        "waited_ms": 8,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 24.41,
+      "pgsql": 19.16
+    },
+    "probe": null
+  },
+  {
+    "job": "db-health (4)",
+    "config": "db-health",
+    "rep": "4",
+    "conclusion": "success",
+    "queue_s": 2.0,
+    "job_s": 37.0,
+    "init_containers_s": 14.0,
+    "setup_php_s": 3.0,
+    "composer_install_s": 10.0,
+    "wait_step_s": 0.0,
+    "phpunit_s": 0.0,
+    "probe_s": null,
+    "pull_s": 3.22,
+    "health_wait_s": 6.11,
+    "service_started": {
+      "mariadb": "2026-12-02T22:41:27.317927+00:00",
+      "postgres": "2026-12-02T22:41:31.359311+00:00"
+    },
+    "wait": {
+      "mariadb": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:55.277Z",
+        "waited_ms": 1,
+        "attempts": 1,
+        "last_error": null
+      },
+      "pgsql": {
+        "ready": true,
+        "ready_at": "2026-12-02T22:41:55.292Z",
+        "waited_ms": 16,
+        "attempts": 1,
+        "last_error": null
+      }
+    },
+    "ready_after_start_s": {
+      "mariadb": 27.96,
+      "pgsql": 23.93
+    },
+    "probe": null
+  }
+]
