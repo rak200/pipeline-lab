@@ -18,8 +18,8 @@ From the proposal's *What it costs* and *The lab*:
 
 | # | Measurement | Status |
 | --- | --- | --- |
-| 1 | Start-up per engine, from the image pull to a passing health check | running: `e1-startup` |
-| 2 | Whether `setup-php` with `mbstring, bcmath` already has `pdo_mysql` and `pdo_pgsql` | running: `e1-startup` |
+| 1 | Start-up per engine, from the image pull to a passing health check | measured: [e1](results/e1-startup.md) |
+| 2 | Whether `setup-php` with `mbstring, bcmath` already has `pdo_mysql` and `pdo_pgsql` | answered, yes: [e1](results/e1-startup.md) |
 | 3 | Services inside the matrix against one database job beside it, and the effect on `gate` | planned |
 | 4 | The canaries: a failing database case, missing services, the variant switched off | planned |
 | 5 | Data on `tmpfs` with durability off, and the smaller images | planned |
@@ -29,7 +29,10 @@ From the proposal's *What it costs* and *The lab*:
 | 9 | A public runner against a private one | needs a private run |
 
 `e1b-empty-image` answers a design question rather than a cost: whether a service whose image is
-an empty string is skipped, which would let one job switch its databases on with an input.
+an empty string is skipped, which would let one job switch its databases on with an input. **It is**
+([run 46857397534](https://github.com/rak200/pipeline-lab/actions/runs/46857397534)): the job with an
+empty image has no `Initialize containers` step and no container, and the job beside it runs
+`postgres:17-alpine`.
 
 ## Running one
 

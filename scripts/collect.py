@@ -74,7 +74,11 @@ def container_phases(text: str) -> dict[str, float | None]:
 def probe_result(text: str) -> dict | None:
     for _, msg in log_lines(text):
         if msg.startswith("LAB_RESULT "):
-            return json.loads(msg[len("LAB_RESULT "):])
+            data = json.loads(msg[len("LAB_RESULT "):])
+            # PHP encodes an empty array as a list; a job without services probes no engine.
+            if not data.get("engines"):
+                data["engines"] = {}
+            return data
     return None
 
 
@@ -95,7 +99,7 @@ def collect(repo: str, run_id: str) -> list[dict]:
     records = []
     for job in jobs:
         m = NAME.match(job["name"])
-        log = gh("api", f"repos/{repo}/actions/jobs/{job['id']}/logs")
+        log = gh("api", "--allow-escape-sequences", f"repos/{repo}/actions/jobs/{job['id']}/logs")
         steps = job.get("steps", [])
         record = {
             "job": job["name"],

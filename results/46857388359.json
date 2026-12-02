@@ -1,0 +1,1217 @@
+[
+  {
+    "job": "postgres-debian (1)",
+    "config": "postgres-debian",
+    "rep": "1",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015561",
+    "queue_s": 1.0,
+    "job_s": 20.0,
+    "init_containers_s": 11.0,
+    "setup_php_s": 2.0,
+    "probe_s": 1.0,
+    "stop_containers_s": 1.0,
+    "pull_s": 4.77,
+    "health_wait_s": 2.32,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "pgsql": {
+          "connect_ms": 15.81,
+          "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+          "emulated": false,
+          "select_us_median": 78.1,
+          "select_us_p95": 102.3,
+          "insert500_tx_ms": 42.4,
+          "insert100_autocommit_ms": 18.1,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "none (4)",
+    "config": "none",
+    "rep": "4",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015576",
+    "queue_s": 2.0,
+    "job_s": 7.0,
+    "init_containers_s": null,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {}
+    }
+  },
+  {
+    "job": "none (3)",
+    "config": "none",
+    "rep": "3",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015573",
+    "queue_s": 2.0,
+    "job_s": 9.0,
+    "init_containers_s": null,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {}
+    }
+  },
+  {
+    "job": "both-5s (5)",
+    "config": "both-5s",
+    "rep": "5",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015564",
+    "queue_s": 2.0,
+    "job_s": 34.0,
+    "init_containers_s": 23.0,
+    "setup_php_s": 4.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 1.0,
+    "pull_s": 3.62,
+    "health_wait_s": 14.39,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.18,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 137.2,
+          "select_us_p95": 165.5,
+          "insert500_tx_ms": 80.3,
+          "insert100_autocommit_ms": 34.6,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 13.74,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 146.2,
+          "select_us_p95": 172.7,
+          "insert500_tx_ms": 71,
+          "insert100_autocommit_ms": 28.9,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "postgres-alpine (4)",
+    "config": "postgres-alpine",
+    "rep": "4",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015568",
+    "queue_s": 2.0,
+    "job_s": 18.0,
+    "init_containers_s": 7.0,
+    "setup_php_s": 3.0,
+    "probe_s": 1.0,
+    "stop_containers_s": 0.0,
+    "pull_s": 3.3,
+    "health_wait_s": 2.33,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "pgsql": {
+          "connect_ms": 15.96,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 115.2,
+          "select_us_p95": 134.5,
+          "insert500_tx_ms": 68.7,
+          "insert100_autocommit_ms": 26.3,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "postgres-debian (2)",
+    "config": "postgres-debian",
+    "rep": "2",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015577",
+    "queue_s": 2.0,
+    "job_s": 19.0,
+    "init_containers_s": 9.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 2.0,
+    "pull_s": 3.97,
+    "health_wait_s": 2.27,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "pgsql": {
+          "connect_ms": 10.21,
+          "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+          "emulated": false,
+          "select_us_median": 52.6,
+          "select_us_p95": 65.7,
+          "insert500_tx_ms": 30.2,
+          "insert100_autocommit_ms": 16.2,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "postgres-alpine (1)",
+    "config": "postgres-alpine",
+    "rep": "1",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015566",
+    "queue_s": 2.0,
+    "job_s": 14.0,
+    "init_containers_s": 6.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 0.0,
+    "pull_s": 2.79,
+    "health_wait_s": 2.36,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "pgsql": {
+          "connect_ms": 14.06,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 132.8,
+          "select_us_p95": 181.5,
+          "insert500_tx_ms": 76.5,
+          "insert100_autocommit_ms": 27.6,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "mariadb (3)",
+    "config": "mariadb",
+    "rep": "3",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015571",
+    "queue_s": 2.0,
+    "job_s": 27.0,
+    "init_containers_s": 19.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 0.0,
+    "pull_s": 3.33,
+    "health_wait_s": 14.68,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.79,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 167.2,
+          "select_us_p95": 405.1,
+          "insert500_tx_ms": 84.3,
+          "insert100_autocommit_ms": 39.6,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "both-5s (3)",
+    "config": "both-5s",
+    "rep": "3",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015583",
+    "queue_s": 2.0,
+    "job_s": 33.0,
+    "init_containers_s": 25.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 1.0,
+    "pull_s": 2.87,
+    "health_wait_s": 15.02,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.13,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 131.5,
+          "select_us_p95": 161.4,
+          "insert500_tx_ms": 69.2,
+          "insert100_autocommit_ms": 29,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 12.7,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 148.9,
+          "select_us_p95": 179.4,
+          "insert500_tx_ms": 67,
+          "insert100_autocommit_ms": 23.6,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "both-1s (1)",
+    "config": "both-1s",
+    "rep": "1",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015565",
+    "queue_s": 2.0,
+    "job_s": 25.0,
+    "init_containers_s": 11.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 1.0,
+    "pull_s": 2.71,
+    "health_wait_s": 2.19,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.23,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 22.5,
+          "select_us_p95": 26.7,
+          "insert500_tx_ms": 17.4,
+          "insert100_autocommit_ms": 10.9,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 6.55,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 47.5,
+          "select_us_p95": 58.6,
+          "insert500_tx_ms": 22.6,
+          "insert100_autocommit_ms": 6.7,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "postgres-debian (3)",
+    "config": "postgres-debian",
+    "rep": "3",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015582",
+    "queue_s": 2.0,
+    "job_s": 17.0,
+    "init_containers_s": 8.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 1.0,
+    "pull_s": 4.31,
+    "health_wait_s": 2.34,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "pgsql": {
+          "connect_ms": 8.57,
+          "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+          "emulated": false,
+          "select_us_median": 125.2,
+          "select_us_p95": 149,
+          "insert500_tx_ms": 68.7,
+          "insert100_autocommit_ms": 24.1,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "none (2)",
+    "config": "none",
+    "rep": "2",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015575",
+    "queue_s": 2.0,
+    "job_s": 7.0,
+    "init_containers_s": null,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {}
+    }
+  },
+  {
+    "job": "postgres-alpine (2)",
+    "config": "postgres-alpine",
+    "rep": "2",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015567",
+    "queue_s": 2.0,
+    "job_s": 14.0,
+    "init_containers_s": 6.0,
+    "setup_php_s": 3.0,
+    "probe_s": 1.0,
+    "stop_containers_s": 0.0,
+    "pull_s": 2.55,
+    "health_wait_s": 2.34,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "pgsql": {
+          "connect_ms": 11.7,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 115.3,
+          "select_us_p95": 149.1,
+          "insert500_tx_ms": 80.2,
+          "insert100_autocommit_ms": 29.7,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "postgres-alpine (3)",
+    "config": "postgres-alpine",
+    "rep": "3",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015586",
+    "queue_s": 2.0,
+    "job_s": 15.0,
+    "init_containers_s": 7.0,
+    "setup_php_s": 4.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 0.0,
+    "pull_s": 3.35,
+    "health_wait_s": 2.32,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "pgsql": {
+          "connect_ms": 10.14,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 142.5,
+          "select_us_p95": 196.9,
+          "insert500_tx_ms": 65.1,
+          "insert100_autocommit_ms": 25.9,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "postgres-debian (5)",
+    "config": "postgres-debian",
+    "rep": "5",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015560",
+    "queue_s": 2.0,
+    "job_s": 17.0,
+    "init_containers_s": 8.0,
+    "setup_php_s": 4.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 1.0,
+    "pull_s": 4.42,
+    "health_wait_s": 2.33,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "pgsql": {
+          "connect_ms": 17.67,
+          "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+          "emulated": false,
+          "select_us_median": 126.4,
+          "select_us_p95": 144.3,
+          "insert500_tx_ms": 64.7,
+          "insert100_autocommit_ms": 24.4,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "postgres-debian (4)",
+    "config": "postgres-debian",
+    "rep": "4",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015559",
+    "queue_s": 2.0,
+    "job_s": 15.0,
+    "init_containers_s": 8.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 1.0,
+    "pull_s": 3.86,
+    "health_wait_s": 2.46,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "pgsql": {
+          "connect_ms": 12.09,
+          "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+          "emulated": false,
+          "select_us_median": 115.7,
+          "select_us_p95": 152.8,
+          "insert500_tx_ms": 66,
+          "insert100_autocommit_ms": 24.3,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "both-1s (4)",
+    "config": "both-1s",
+    "rep": "4",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015585",
+    "queue_s": 2.0,
+    "job_s": 22.0,
+    "init_containers_s": 14.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 2.0,
+    "pull_s": 3.29,
+    "health_wait_s": 2.21,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 0.93,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 53.6,
+          "select_us_p95": 67.1,
+          "insert500_tx_ms": 30.8,
+          "insert100_autocommit_ms": 36.6,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 8.55,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 51.9,
+          "select_us_p95": 63.3,
+          "insert500_tx_ms": 31.4,
+          "insert100_autocommit_ms": 15,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "both-1s (3)",
+    "config": "both-1s",
+    "rep": "3",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015563",
+    "queue_s": 2.0,
+    "job_s": 26.0,
+    "init_containers_s": 18.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 2.0,
+    "pull_s": 3.53,
+    "health_wait_s": 6.11,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.42,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 100.4,
+          "select_us_p95": 123.6,
+          "insert500_tx_ms": 46.2,
+          "insert100_autocommit_ms": 29.9,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 12.85,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 74.9,
+          "select_us_p95": 103.2,
+          "insert500_tx_ms": 51,
+          "insert100_autocommit_ms": 25.6,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "both-1s (2)",
+    "config": "both-1s",
+    "rep": "2",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015580",
+    "queue_s": 2.0,
+    "job_s": 22.0,
+    "init_containers_s": 11.0,
+    "setup_php_s": 4.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 0.0,
+    "pull_s": 3.71,
+    "health_wait_s": 2.3,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.24,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 116.5,
+          "select_us_p95": 142.4,
+          "insert500_tx_ms": 68,
+          "insert100_autocommit_ms": 29.6,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 7.91,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 141,
+          "select_us_p95": 167.2,
+          "insert500_tx_ms": 70.5,
+          "insert100_autocommit_ms": 22.8,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "both-5s (1)",
+    "config": "both-5s",
+    "rep": "1",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015584",
+    "queue_s": 3.0,
+    "job_s": 39.0,
+    "init_containers_s": 23.0,
+    "setup_php_s": 4.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 0.0,
+    "pull_s": 2.67,
+    "health_wait_s": 14.27,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.3,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 21.9,
+          "select_us_p95": 26.7,
+          "insert500_tx_ms": 37.3,
+          "insert100_autocommit_ms": 13.7,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 6.88,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 22.3,
+          "select_us_p95": 78.9,
+          "insert500_tx_ms": 29.9,
+          "insert100_autocommit_ms": 6.9,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "both-1s (5)",
+    "config": "both-1s",
+    "rep": "5",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015562",
+    "queue_s": 2.0,
+    "job_s": 23.0,
+    "init_containers_s": 14.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 1.0,
+    "pull_s": 3.4,
+    "health_wait_s": 2.22,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.49,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 51.6,
+          "select_us_p95": 61.7,
+          "insert500_tx_ms": 31.7,
+          "insert100_autocommit_ms": 18.2,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 9.55,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 52.7,
+          "select_us_p95": 64,
+          "insert500_tx_ms": 27.7,
+          "insert100_autocommit_ms": 31.8,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "both-5s (4)",
+    "config": "both-5s",
+    "rep": "4",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015587",
+    "queue_s": 2.0,
+    "job_s": 33.0,
+    "init_containers_s": 17.0,
+    "setup_php_s": 3.0,
+    "probe_s": 1.0,
+    "stop_containers_s": 0.0,
+    "pull_s": 2.72,
+    "health_wait_s": 8.02,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.45,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 22.7,
+          "select_us_p95": 52.3,
+          "insert500_tx_ms": 15.5,
+          "insert100_autocommit_ms": 12.4,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 6.42,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 46.9,
+          "select_us_p95": 63.4,
+          "insert500_tx_ms": 39,
+          "insert100_autocommit_ms": 12,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "none (1)",
+    "config": "none",
+    "rep": "1",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015579",
+    "queue_s": 3.0,
+    "job_s": 13.0,
+    "init_containers_s": null,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {}
+    }
+  },
+  {
+    "job": "none (5)",
+    "config": "none",
+    "rep": "5",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015574",
+    "queue_s": 2.0,
+    "job_s": 9.0,
+    "init_containers_s": null,
+    "setup_php_s": 4.0,
+    "probe_s": 0.0,
+    "stop_containers_s": null,
+    "pull_s": null,
+    "health_wait_s": null,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {}
+    }
+  },
+  {
+    "job": "mariadb (5)",
+    "config": "mariadb",
+    "rep": "5",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015572",
+    "queue_s": 2.0,
+    "job_s": 22.0,
+    "init_containers_s": 14.0,
+    "setup_php_s": 4.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 2.0,
+    "pull_s": 3.3,
+    "health_wait_s": 6.6,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.29,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 67.6,
+          "select_us_p95": 82.1,
+          "insert500_tx_ms": 36.1,
+          "insert100_autocommit_ms": 20.3,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "mariadb (4)",
+    "config": "mariadb",
+    "rep": "4",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015578",
+    "queue_s": 2.0,
+    "job_s": 29.0,
+    "init_containers_s": 19.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 0.0,
+    "pull_s": 3.76,
+    "health_wait_s": 14.4,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.12,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 121.3,
+          "select_us_p95": 143.9,
+          "insert500_tx_ms": 78.3,
+          "insert100_autocommit_ms": 32.4,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "mariadb (2)",
+    "config": "mariadb",
+    "rep": "2",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015569",
+    "queue_s": 2.0,
+    "job_s": 31.0,
+    "init_containers_s": 21.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 3.0,
+    "pull_s": 4.06,
+    "health_wait_s": 13.4,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.16,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 73.4,
+          "select_us_p95": 108.7,
+          "insert500_tx_ms": 44.4,
+          "insert100_autocommit_ms": 23.3,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "postgres-alpine (5)",
+    "config": "postgres-alpine",
+    "rep": "5",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015581",
+    "queue_s": 2.0,
+    "job_s": 17.0,
+    "init_containers_s": 9.0,
+    "setup_php_s": 2.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 1.0,
+    "pull_s": 3.03,
+    "health_wait_s": 2.25,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "pgsql": {
+          "connect_ms": 12.28,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 90.4,
+          "select_us_p95": 115.8,
+          "insert500_tx_ms": 49.8,
+          "insert100_autocommit_ms": 24.6,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "both-5s (2)",
+    "config": "both-5s",
+    "rep": "2",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015588",
+    "queue_s": 3.0,
+    "job_s": 43.0,
+    "init_containers_s": 29.0,
+    "setup_php_s": 4.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 3.0,
+    "pull_s": 4.27,
+    "health_wait_s": 14.0,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.01,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 69.4,
+          "select_us_p95": 84,
+          "insert500_tx_ms": 46.2,
+          "insert100_autocommit_ms": 25.9,
+          "rows": 600
+        },
+        "pgsql": {
+          "connect_ms": 12.6,
+          "server_version": "17.12",
+          "emulated": false,
+          "select_us_median": 66.8,
+          "select_us_p95": 83.7,
+          "insert500_tx_ms": 39.8,
+          "insert100_autocommit_ms": 108,
+          "rows": 600
+        }
+      }
+    }
+  },
+  {
+    "job": "mariadb (1)",
+    "config": "mariadb",
+    "rep": "1",
+    "conclusion": "success",
+    "runner": "GitHub Actions 1000015570",
+    "queue_s": 2.0,
+    "job_s": 31.0,
+    "init_containers_s": 22.0,
+    "setup_php_s": 3.0,
+    "probe_s": 0.0,
+    "stop_containers_s": 2.0,
+    "pull_s": 2.84,
+    "health_wait_s": 14.79,
+    "probe": {
+      "php": "8.4.28",
+      "drivers": [
+        "dblib",
+        "firebird",
+        "mysql",
+        "odbc",
+        "pgsql",
+        "sqlite",
+        "sqlsrv"
+      ],
+      "engines": {
+        "mariadb": {
+          "connect_ms": 1.02,
+          "server_version": "11.8.10-MariaDB-ubu2404",
+          "emulated": true,
+          "select_us_median": 74.1,
+          "select_us_p95": 98.4,
+          "insert500_tx_ms": 39.7,
+          "insert100_autocommit_ms": 21.4,
+          "rows": 600
+        }
+      }
+    }
+  }
+]

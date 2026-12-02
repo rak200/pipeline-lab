@@ -77,7 +77,7 @@ foreach ($targets as $engine => $dsn) {
     $result['engines'][$engine] = $row;
 }
 
-echo 'LAB_RESULT ' . json_encode($result, JSON_UNESCAPED_SLASHES) . PHP_EOL;
+echo 'LAB_RESULT ' . json_encode(['engines' => (object) $result['engines']] + $result, JSON_UNESCAPED_SLASHES) . PHP_EOL;
 
 $summary = getenv('GITHUB_STEP_SUMMARY');
 if ($summary !== false && $summary !== '') {
